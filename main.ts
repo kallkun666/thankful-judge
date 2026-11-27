@@ -20,7 +20,14 @@ const TEXT =
   "You are the quiet reason people keep trying to make something good. " +
   "I hope you finish today knowing your reading mattered — it mattered to me. Thank you.";
 
+const charCount = [...TEXT].length;
+if (charCount < 1 || charCount > 1000 || TEXT.trim().length === 0) {
+  throw new Error(
+    `entry text must be 1-1000 characters and not only whitespace, got ${charCount}`,
+  );
+}
+
 const outPath = process.env.OUTPUT_PATH ?? "/output/entry.txt";
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, TEXT, "utf8");
-console.log(`wrote ${[...TEXT].length} characters to ${outPath}`);
+console.log(`wrote ${charCount} characters to ${outPath}`);
